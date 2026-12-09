@@ -1,0 +1,4 @@
+// Autor: João Pedro Guimarães de Morais e Silva — matrícula 20251012000740
+plugins {
+    id 'com.android.application' version '9.4.1' apply false
+}

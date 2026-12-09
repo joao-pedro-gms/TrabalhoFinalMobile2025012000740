@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- corpo da bomba -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M30,64a24,24 0 1,0 48,0a24,24 0 1,0 -48,0z" />
+    <!-- brilho -->
+    <path
+        android:fillColor="#40FFFFFF"
+        android:pathData="M40,56a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" />
+    <!-- gargalo -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M47,41L60,38L63,46L50,49z" />
+    <!-- pavio -->
+    <path
+        android:pathData="M61,40Q68,38 70,32"
+        android:strokeColor="#7C2D12"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <!-- faísca -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M72,20L74.5,27L81,29.5L74.5,32L72,39L69.5,32L63,29.5L69.5,27z" />
+</vector>

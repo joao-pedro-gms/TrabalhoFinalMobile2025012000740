@@ -1,0 +1,38 @@
+// Autor: João Pedro Guimarães de Morais e Silva — matrícula 20251012000740
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'br.edu.desviadabomba'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'br.edu.desviadabomba'
+        minSdk 24
+        targetSdk 37
+        versionCode 1
+        versionName '1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

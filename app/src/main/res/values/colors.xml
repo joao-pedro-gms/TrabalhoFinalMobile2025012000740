@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#0F172A</color>
+    <color name="fundo_topo">#1E1B4B</color>
+    <color name="superficie">#1E293B</color>
+    <color name="superficie_alta">#334155</color>
+    <color name="texto">#F8FAFC</color>
+    <color name="texto_suave">#94A3B8</color>
+    <color name="primaria">#F97316</color>
+    <color name="sobre_primaria">#1A0E02</color>
+    <color name="perigo">#EF4444</color>
+    <color name="sucesso">#22C55E</color>
+    <color name="ouro">#FACC15</color>
+    <color name="prata">#CBD5E1</color>
+    <color name="bronze">#D97706</color>
+    <color name="ouro_fundo">#3D3410</color>
+    <color name="prata_fundo">#2D3646</color>
+    <color name="bronze_fundo">#3A2810</color>
+    <color name="flash_perigo">#66EF4444</color>
+</resources>

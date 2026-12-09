@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DesviaDaBomba" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/primaria</item>
+        <item name="colorOnPrimary">@color/sobre_primaria</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorSecondaryContainer">#7C2D12</item>
+        <item name="colorOnSecondaryContainer">#FED7AA</item>
+        <item name="colorOutline">@color/superficie_alta</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorError">@color/perigo</item>
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.DesviaDaBomba.Dialogo</item>
+    </style>
+
+    <style name="ThemeOverlay.DesviaDaBomba.Dialogo" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorPrimary">@color/primaria</item>
+    </style>
+</resources>
