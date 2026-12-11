@@ -14,7 +14,7 @@ Olá. Eu sou João Pedro Guimarães de Morais e Silva, matrícula 20251012000740
 
 ## Bloco 1 — Regras e funcionalidades
 
-O objetivo é simples: frutas e bombas caem do alto da tela, e o jogador deve tocar apenas nas frutas. Cada fruta vale dez pontos; a fruta dourada, mais rara e brilhante, vale trinta. Tocar numa bomba custa uma das três vidas, e deixar qualquer item cair não gera penalidade. A partida dura o tempo escolhido — nesta demonstração, trinta segundos — e também termina se as vidas acabarem. Conforme a pontuação sobe, a dificuldade aumenta: os itens caem mais rápido, aparecem com mais frequência e a chance de bomba sobe de vinte até quarenta e cinco por cento. Na tela inicial, o jogador escolhe o tempo, a dificuldade e o apelido, e vê o recorde salvo no próprio aparelho. Também é possível desistir a qualquer momento, com confirmação.
+O objetivo é simples: frutas e bombas caem do alto da tela, e o jogador deve tocar apenas nas frutas. Cada fruta vale dez pontos; a fruta dourada, mais rara e brilhante, vale trinta. Tocar numa bomba custa uma das três vidas, e deixar qualquer item cair não gera penalidade. A partida dura o tempo escolhido — nesta demonstração, trinta segundos — e também termina se as vidas acabarem. Conforme a pontuação sobe, a dificuldade aumenta: os itens caem mais rápido, aparecem com mais frequência e a chance de bomba cresce, chegando a trinta e cinco por cento no modo Fácil. Na tela inicial, o jogador escolhe o tempo, a dificuldade e o apelido, e vê o recorde salvo no próprio aparelho. Durante a partida, também é possível desistir, com confirmação.
 
 ## Bloco 2 — Arquitetura e implementação
 
@@ -38,4 +38,4 @@ Para mostrar o JSON completo, eu repito a chamada com curl. O POST devolve 201 C
 
 ## Bloco 7 — Testes e encerramento
 
-A implementação tem dezenove testes JUnit para regras, JSON e formatação, e dezessete testes do servidor. O APK está no repositório e na release, junto com este vídeo e a transcrição. As decisões principais foram manter a lógica independente do Android, usar HTTP e JSON sem bibliotecas externas, persistir o recorde localmente e tratar falha de rede sem perder a partida. O código, o README e as instruções de execução estão no GitHub. Obrigado.
+A implementação tem dezenove testes JUnit para regras, JSON e formatação, e dezessete testes do servidor. O APK está na release, junto com este vídeo e a transcrição. As decisões principais foram manter a lógica independente do Android, usar HTTP e JSON sem bibliotecas externas, persistir o recorde localmente e tratar falha de rede sem perder a partida. O código, o README e as instruções de execução estão no GitHub. Obrigado.

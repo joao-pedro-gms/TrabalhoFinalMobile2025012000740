@@ -13,7 +13,7 @@ Trabalho final da disciplina de Desenvolvimento Mobile.
 |------|-----------|
 | Projeto Android Studio | este repositório (abra a pasta raiz; `gradlew` e o wrapper estão versionados) |
 | APK funcional | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba.apk` |
-| Vídeo de apresentação | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba-apresentacao.mp4` (5 min 32 s) |
+| Vídeo de apresentação | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba-apresentacao.mp4` (5 min 30 s) |
 | Transcrição do vídeo | [`docs/transcricao.pdf`](docs/transcricao.pdf) e [`docs/transcricao.txt`](docs/transcricao.txt) |
 | Roteiro da narração | [`docs/roteiro.md`](docs/roteiro.md) |
 
@@ -32,8 +32,8 @@ Frutas e bombas caem do alto da tela. Seja rápido e **toque só nas frutas**.
 
 - Você começa com **3 vidas** e tem **60 segundos**.
 - A partida termina quando o **tempo acaba** ou as **vidas zeram**.
-- A dificuldade sobe com a pontuação: os itens caem mais rápido, aparecem com mais frequência e a chance de vir bomba aumenta (de 20% até o teto de 45%).
-- É possível **desistir** a qualquer momento (com confirmação). O jogo pausa enquanto a confirmação está aberta, e uma partida abandonada **não é registrada**.
+- A dificuldade sobe com a pontuação: os itens caem mais rápido, aparecem com mais frequência e a chance de vir bomba aumenta (Fácil: 10% → 35%; Normal: 20% → 45%; Difícil: 30% → 55%).
+- É possível **desistir** durante a partida (com confirmação). O jogo pausa enquanto a confirmação está aberta, e uma partida abandonada **não é registrada**.
 - Ao final, um `AlertDialog` mostra a pontuação, avisa se foi **novo recorde** e oferece **Jogar novamente** ou **Início**.
 
 ## 2. Funcionalidades (requisitos do enunciado)
@@ -181,7 +181,7 @@ JAVA_HOME=<jdk> ./gradlew testDebugUnitTest
 
 ## 9. Vídeo de apresentação e transcrição
 
-O vídeo tem **5 min 32 s** e cobre, na ordem:
+O vídeo tem **5 min 30 s** e cobre, na ordem:
 
 1. apresentação do jogo e das principais funcionalidades;
 2. uma **partida completa de 30 s**, do início ao diálogo de fim de jogo com novo recorde;
