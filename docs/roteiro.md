@@ -1,41 +1,41 @@
 # Roteiro do vídeo — Desvia da Bomba
 
 **Autor:** João Pedro Guimarães de Morais e Silva — matrícula 20251012000740
-**Duração alvo:** 5 a 6 minutos
-**Narração:** voz ElevenLabs (pt-BR)
+**Narração:** voz clonada `joaoclone` (ElevenLabs, pt-BR)
+**Duração:** 5 min 46 s
 
 Este arquivo contém exatamente o texto narrado. A transcrição oficial é gerada a partir dele.
 
 ---
 
-## Bloco 0 — Abertura (tela de título)
+## Bloco 1 — Abertura
 
-Olá. Eu sou João Pedro Guimarães de Morais e Silva, matrícula 20251012000740. Este é o Desvia da Bomba, meu trabalho final de Desenvolvimento Mobile: um jogo Android em Java e XML, integrado a um WebService próprio em Python. Neste vídeo eu apresento as regras, demonstro uma partida completa, mostro o registro e a consulta do histórico, e explico a integração HTTP com JSON e os principais pontos da implementação.
+Este é o Desvia da Bomba: um jogo Android em Java e XML, com um WebService próprio em Python. Eu sou João Pedro Guimarães de Morais e Silva, matrícula 20251012000740. Nos próximos minutos, eu mostro o jogo, a arquitetura e a integração HTTP por dentro.
 
-## Bloco 1 — Regras e funcionalidades
+## Bloco 2 — O jogo
 
-O objetivo é simples: frutas e bombas caem do alto da tela, e o jogador deve tocar apenas nas frutas. Cada fruta vale dez pontos; a fruta dourada, mais rara e brilhante, vale trinta. Tocar numa bomba custa uma das três vidas, e deixar qualquer item cair não gera penalidade. A partida dura o tempo escolhido — nesta demonstração, trinta segundos — e também termina se as vidas acabarem. Conforme a pontuação sobe, a dificuldade aumenta: os itens caem mais rápido, aparecem com mais frequência e a chance de bomba cresce, chegando a trinta e cinco por cento no modo Fácil. Na tela inicial, o jogador escolhe o tempo, a dificuldade e o apelido, e vê o recorde salvo no próprio aparelho. Durante a partida, também é possível desistir, com confirmação.
+Frutas e bombas caem do alto da tela. Cada fruta vale dez pontos; a fruta dourada, mais rara, vale trinta. Tocar numa bomba custa uma das três vidas, e deixar um item cair não penaliza. A partida dura o tempo escolhido — aqui, trinta segundos no modo Fácil — e termina quando o tempo acaba ou as vidas zeram. A tela inicial escolhe o tempo, a dificuldade e o apelido; o recorde fica salvo em SharedPreferences e aparece no topo. Conforme a pontuação sobe, os itens caem mais rápido, aparecem com mais frequência e a chance de bomba cresce: no Fácil, de dez até trinta e cinco por cento. O HUD pulsa a cada ponto, e a tela treme e pisca em vermelho quando uma bomba é tocada.
 
-## Bloco 2 — Arquitetura e implementação
+## Bloco 3 — Arquitetura
 
-O projeto separa interface, regras e rede. A MainActivity cuida da tela inicial; a GameActivity controla a partida, o timer, a geração dos itens e as animações; a HistoricoActivity consulta o servidor e exibe o ranking num RecyclerView, com o PartidaAdapter. A classe JogoRegras concentra pontuação, tempos e sorteio sem depender do Android, o que permite testá-la diretamente na JVM. O acesso à rede fica no ApiClient, que usa HttpURLConnection e org.json, sem bibliotecas externas: cada requisição roda numa thread de fundo e o resultado volta para a thread principal. O recorde e o apelido ficam em SharedPreferences, então o jogo continua funcionando mesmo sem o servidor. No backend, o servidor.py usa apenas a biblioteca padrão do Python e persiste as partidas num arquivo JSON.
+O projeto separa três camadas. A camada de aplicativo reúne as telas em Java e XML, as regras puras em JogoRegras e a persistência local do recorde em SharedPreferences. A GameActivity controla o timer com CountDownTimer e anima cada item com ObjectAnimator; o HistoricoActivity usa um RecyclerView com o PartidaAdapter. A classe Partida converte o modelo para JSON e de volta, e a Ranking decide o tipo de consulta e as medalhas. A camada de rede é o ApiClient: ele usa HttpURLConnection e org.json, sem bibliotecas externas, e executa cada chamada numa thread de fundo; o resultado volta para a thread principal. A camada de serviço é o servidor.py, que usa apenas a biblioteca padrão do Python. Ele valida o JSON, aplica o ranking e grava as partidas em partidas.json. A regra de ouro é manter a lógica que não depende do Android isolada, para testá-la diretamente na JVM.
 
-## Bloco 3 — Partida completa
+## Bloco 4 — Partida completa
 
-Vou jogar uma partida completa. A tela inicial mostra o recorde e as opções; estou com trinta segundos no modo Fácil. Depois da contagem regressiva, a partida começa. No topo ficam a pontuação, o tempo restante, as vidas e a barra de progresso. Cada toque numa fruta soma dez pontos e dispara som, animação e feedback visual. As bombas devem ser evitadas. Quando o tempo chega a zero, o jogo termina, mostra a pontuação, avisa que é um novo recorde e confirma o envio ao servidor: "Partida registrada no servidor".
+Vou jogar uma partida completa. A tela inicial mostra o recorde e as opções. Depois da contagem regressiva, a partida começa; no topo ficam pontos, tempo, vidas e a barra de progresso. Cada fruta tocada soma pontos e dispara som, animação e feedback tátil; as bombas custam uma vida. O modo Fácil começa com dez por cento de chance de bomba e chega a trinta e cinco; a cada ponto, o intervalo entre itens cai e a velocidade de queda aumenta. No fim, o diálogo mostra a pontuação, avisa que é um novo recorde e confirma o envio ao servidor: "Partida registrada no servidor".
 
-## Bloco 4 — Registro e histórico
+## Bloco 5 — Registro e histórico
 
-O registro aparece no histórico. A tela abre com as melhores partidas, e as três primeiras posições recebem medalhas de ouro, prata e bronze. Também oferece seis tipos de consulta: melhor por jogador, pontos acumulados, média, mais longas, recentes, além das melhores partidas. É possível filtrar por dificuldade. Aqui, Recentes com o filtro Fácil mostra a partida que acabei de jogar em primeiro lugar, porque a data é a mais nova. A lista é um RecyclerView e existem estados de carregamento, lista vazia e erro de conexão.
+Depois da partida, o registro aparece no histórico. A tela abre com as melhores partidas, com medalhas para o top três, e oferece seis tipos de consulta: melhores partidas, melhor por jogador, pontos acumulados, média, mais longas e recentes. Também é possível filtrar por dificuldade. Aqui, Recentes com o filtro Fácil mostra a partida que acabei de jogar em primeiro lugar. A consulta vira um GET /ranking com tipo, limite e dificuldade; o servidor filtra, ordena e devolve um array JSON, e o RecyclerView exibe o resultado. A tela também trata carregando, lista vazia e erro de conexão.
 
-## Bloco 5 — Integração com o WebService
+## Bloco 6 — Integração com o WebService
 
-O WebService é um servidor HTTP em Python. Ao terminar a partida, o app envia POST /partidas com este JSON: jogador, data, pontuação, duração, novoRecorde, dificuldade e tempoLimite. O servidor valida os campos, grava no partidas.json e responde 201 com o mesmo objeto acrescido de id. Este é o log real do servidor durante a partida: o corpo recebido e a resposta 201. No Logcat do app, a tag API mostra a mesma chamada: o método, a URL, o corpo enviado e o JSON recebido. Para o histórico, o app usa GET /ranking com tipo, limite e, opcionalmente, dificuldade; o servidor filtra, ordena e devolve um array JSON, que o app converte em linhas do ranking. Também existem GET /partidas, que devolve todas as partidas, e GET /health. Erros de validação retornam 400 com uma mensagem em JSON.
+O WebService é um servidor HTTP em Python. Ao terminar a partida, o app envia POST /partidas com jogador, data, pontuação, duração, novoRecorde, dificuldade e tempoLimite. O servidor valida os campos, grava no partidas.json e responde 201 com o mesmo objeto acrescido de id. Antes de enviar, o app grava o recorde localmente; se a rede falhar, o recorde continua salvo e o diálogo avisa. O campo novoRecorde indica se aquela partida superou o recorde anterior. Este é o log real do servidor e, abaixo, a mesma chamada no Logcat do app, com a tag API. Para o histórico, o app usa GET /ranking: o servidor filtra por dificuldade, ordena pelo tipo pedido e devolve um array JSON. Também existem GET /partidas, para inspeção, e GET /health. Erros de validação retornam 400 com uma mensagem em JSON.
 
-## Bloco 6 — Demonstração com curl
+## Bloco 7 — Implementação e testes
 
-Para mostrar o JSON completo, eu repito a chamada com curl. O POST devolve 201 Created com o id gerado; o GET /ranking devolve o array ordenado, com os mesmos campos que o aplicativo consome. É o mesmo contrato, visto de fora do app.
+A implementação tem dezenove testes JUnit para regras, modelo, JSON e formatação, e dezessete testes do servidor. Eles cobrem a curva de dificuldade, o sorteio, o parse do ranking e a formatação de datas. As decisões principais foram: lógica independente do Android, HTTP e JSON sem bibliotecas externas, recorde local preservado e falha de rede tratada sem perder a partida. O APK está na release, junto com este vídeo e a transcrição. O código e as instruções de execução estão no GitHub.
 
-## Bloco 7 — Testes e encerramento
+## Bloco 8 — Fechamento
 
-A implementação tem dezenove testes JUnit para regras, JSON e formatação, e dezessete testes do servidor. O APK está na release, junto com este vídeo e a transcrição. As decisões principais foram manter a lógica independente do Android, usar HTTP e JSON sem bibliotecas externas, persistir o recorde localmente e tratar falha de rede sem perder a partida. O código, o README e as instruções de execução estão no GitHub. Obrigado.
+O código, o APK e a transcrição estão na release. Obrigado.

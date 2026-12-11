@@ -13,7 +13,7 @@ Trabalho final da disciplina de Desenvolvimento Mobile.
 |------|-----------|
 | Projeto Android Studio | este repositório (abra a pasta raiz; `gradlew` e o wrapper estão versionados) |
 | APK funcional | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba.apk` |
-| Vídeo de apresentação | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba-apresentacao.mp4` (5 min 30 s) |
+| Vídeo de apresentação | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba-apresentacao.mp4` (5 min 46 s) |
 | Transcrição do vídeo | [`docs/transcricao.pdf`](docs/transcricao.pdf) e [`docs/transcricao.txt`](docs/transcricao.txt) |
 | Roteiro da narração | [`docs/roteiro.md`](docs/roteiro.md) |
 
@@ -181,13 +181,13 @@ JAVA_HOME=<jdk> ./gradlew testDebugUnitTest
 
 ## 9. Vídeo de apresentação e transcrição
 
-O vídeo tem **5 min 30 s** e cobre, na ordem:
+O vídeo tem **5 min 46 s** e cobre, na ordem:
 
-1. apresentação do jogo e das principais funcionalidades;
-2. uma **partida completa de 30 s**, do início ao diálogo de fim de jogo com novo recorde;
-3. o registro da partida no servidor e a **consulta ao histórico** (Recentes + filtro Fácil);
-4. a **integração com o WebService**: `POST /partidas` e `GET /ranking`, com os corpos JSON, o **log real do servidor** e o **Logcat** do app (tag `API`);
-5. uma demonstração equivalente das chamadas com **curl**;
+1. apresentação do jogo e das principais funcionalidades (regras, dificuldade e recorde local);
+2. a arquitetura em três camadas, com o diagrama animado;
+3. uma **partida completa de 30 s**, do início ao diálogo de fim de jogo com novo recorde;
+4. o **registro e a consulta ao histórico** (Recentes + filtro Fácil), com o pipeline `GET /ranking` → JSON → `RecyclerView`;
+5. a **integração com o WebService**: `POST /partidas` e `GET /ranking`, com o diagrama de sequência, os corpos JSON, o **log real do servidor** e o **Logcat** do app (tag `API`);
 6. os principais aspectos da implementação e os testes.
 
 O MP4 está na [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest), junto com o APK. A **transcrição completa** está em [`docs/transcricao.pdf`](docs/transcricao.pdf) e [`docs/transcricao.txt`](docs/transcricao.txt); o roteiro que originou a narração está em [`docs/roteiro.md`](docs/roteiro.md).
