@@ -137,10 +137,12 @@ curl -s localhost:8000/partidas
    cd backend
    python3 servidor.py        # porta 8000
    ```
-2. **Abra a pasta do projeto no Android Studio** e rode (`Run ▶`) em um emulador. Pela linha de comando:
+2. **Abra a pasta do projeto no Android Studio** e rode (`Run ▶`) em um emulador. Pela linha de comando, informe o SDK:
    ```bash
-   JAVA_HOME=<jdk-do-android-studio> ./gradlew assembleDebug
+   export ANDROID_HOME="$HOME/Android/Sdk"   # ajuste para o seu SDK
+   JAVA_HOME=<jdk> ./gradlew assembleDebug
    ```
+   O Android Studio cria o `local.properties` automaticamente; ele não é versionado.
 3. No emulador, o app acessa o computador pelo endereço especial **`10.0.2.2`** (já configurado em `ApiClient.BASE_URL`).
 4. Na primeira abertura, o **Android 17+** pergunta se o app pode acessar dispositivos próximos (rede local). **Permita**: sem isso o jogo funciona, mas não conversa com o servidor.
 
