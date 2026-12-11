@@ -7,6 +7,18 @@ Trabalho final da disciplina de Desenvolvimento Mobile.
 
 ---
 
+## 📦 Entrega
+
+| Item | Onde está |
+|------|-----------|
+| Projeto Android Studio | este repositório (abra a pasta raiz; `gradlew` e o wrapper estão versionados) |
+| APK funcional | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba.apk` |
+| Vídeo de apresentação | [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest) — `desvia-da-bomba-apresentacao.mp4` (5 min 32 s) |
+| Transcrição do vídeo | [`docs/transcricao.pdf`](docs/transcricao.pdf) e [`docs/transcricao.txt`](docs/transcricao.txt) |
+| Roteiro da narração | [`docs/roteiro.md`](docs/roteiro.md) |
+
+---
+
 ## 1. Como jogar
 
 Frutas e bombas caem do alto da tela. Seja rápido e **toque só nas frutas**.
@@ -100,9 +112,9 @@ Corpo enviado pelo app:
 
 Resposta `201 Created`: o mesmo objeto acrescido de `"id"`. Respostas `400` trazem `{"erro": "..."}` (JSON inválido, campo ausente ou tipo errado).
 
-### `GET /partidas` — consulta as partidas
+### `GET /partidas` — inspeção do armazenamento
 
-Resposta `200 OK` com um array JSON de todas as partidas registradas. O app escolhe as 10 mais recentes (por `data`) e o Top 10 (por `pontuacao`, desempate pela data mais recente).
+Resposta `200 OK` com um array JSON de todas as partidas registradas. O aplicativo **não** usa essa rota: a tela de histórico consulta `GET /ranking`. Ela existe para inspecionar o serviço e para clientes externos (por exemplo, `curl`).
 
 ### Testando o servidor sem o app
 
@@ -152,11 +164,11 @@ Conecte o celular na **mesma rede Wi-Fi** do computador e troque `BASE_URL` em `
 ## 7. Testes
 
 ```bash
-# servidor (8 testes)
+# servidor (17 testes)
 cd backend && python3 -m unittest test_servidor
 
-# app: regras, histórico, JSON e formatação (JUnit)
-JAVA_HOME=<jdk-do-android-studio> ./gradlew testDebugUnitTest
+# app: regras, modelo/JSON, formatação (19 testes JUnit)
+JAVA_HOME=<jdk> ./gradlew testDebugUnitTest
 ```
 
 ## 8. Limitações conhecidas
@@ -164,3 +176,18 @@ JAVA_HOME=<jdk-do-android-studio> ./gradlew testDebugUnitTest
 - Partidas não enviadas por falta de conexão não são reenviadas depois (o recorde local, porém, nunca se perde).
 - O servidor não tem autenticação nem banco de dados: é um serviço mínimo para fins didáticos.
 - Sair da tela durante a partida (botão Home, por exemplo) descarta a partida.
+
+## 9. Vídeo de apresentação e transcrição
+
+O vídeo tem **5 min 32 s** e cobre, na ordem:
+
+1. apresentação do jogo e das principais funcionalidades;
+2. uma **partida completa de 30 s**, do início ao diálogo de fim de jogo com novo recorde;
+3. o registro da partida no servidor e a **consulta ao histórico** (Recentes + filtro Fácil);
+4. a **integração com o WebService**: `POST /partidas` e `GET /ranking`, com os corpos JSON, o **log real do servidor** e o **Logcat** do app (tag `API`);
+5. uma demonstração equivalente das chamadas com **curl**;
+6. os principais aspectos da implementação e os testes.
+
+O MP4 está na [Release pública](https://github.com/joao-pedro-gms/TrabalhoFinalMobile2025012000740/releases/latest), junto com o APK. A **transcrição completa** está em [`docs/transcricao.pdf`](docs/transcricao.pdf) e [`docs/transcricao.txt`](docs/transcricao.txt); o roteiro que originou a narração está em [`docs/roteiro.md`](docs/roteiro.md).
+
+> O vídeo não é apenas uma gravação da execução do app: ele intercala a execução real (partida e histórico), slides explicativos, trechos de código e os logs HTTP/JSON capturados durante a própria gravação.

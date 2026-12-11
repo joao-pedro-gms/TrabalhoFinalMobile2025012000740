@@ -8,3 +8,7 @@ captures/
 *.apk
 __pycache__/
 backend/partidas.json
+
+# entregáveis grandes (publicados na Release)
+entrega/*.mp4
+entrega/*.apk
